@@ -1,0 +1,2249 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Art Promo | Design studio</title>
+    <meta name="description" content="Качественный дизайн и рекламные креативы для вашего бизнеса!" />
+    <link rel="icon" href="img/favicon.svg" type="image/svg+xml" />
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.theme || "dark";
+      } catch (e) {}
+    </script>
+    <style>
+      @keyframes run {
+        to {
+          transform: translateX(-50%);
+        }
+      }
+      @keyframes pop {
+        0% {
+          opacity: 0;
+          transform: scale(0.95);
+        }
+      }
+      @keyframes shine {
+        0% {
+          left: -100px;
+        }
+        60%,
+        to {
+          left: 100%;
+        }
+      }
+      @font-face {
+        font-family: JBM;
+        font-weight: 400;
+        font-display: swap;
+        src: url(fonts/jetbrains-mono-400.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: JBM;
+        font-weight: 500;
+        font-display: swap;
+        src: url(fonts/jetbrains-mono-500.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: JBM;
+        font-weight: 700;
+        font-display: swap;
+        src: url(fonts/jetbrains-mono-700.woff2) format("woff2");
+      }
+      @font-face {
+        font-family: Russo;
+        font-weight: 400;
+        font-display: swap;
+        src: url(fonts/russo-one-400.woff2) format("woff2");
+      }
+      :root {
+        --bg: #060a12;
+        --bg2: #0a101c;
+        --line: #1a2436;
+        --text: #f2f6fc;
+        --muted: #8593ab;
+        --a1: #00c0fa;
+        --a2: #015eea;
+        --g: linear-gradient(180deg, var(--a1), var(--a2));
+        --pad: clamp(20px, 3vw, 32px);
+        --m: "JetBrains Mono", monospace;
+        color-scheme: dark;
+      }
+      [data-theme="light"] {
+        --line: #d8e2f1;
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+        overflow-x: clip;
+        scroll-padding-top: 72px;
+        scrollbar-gutter: stable;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font:
+          16px/1.55 Onest,
+          sans-serif;
+      }
+      a,
+      button {
+        color: inherit;
+      }
+      a {
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+        background: 0 0;
+        border: 0;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--a1);
+        outline-offset: 3px;
+      }
+      ::selection {
+        background: var(--a2);
+        color: #fff;
+      }
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg2);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--g);
+        border-radius: 9px;
+        border: 2px solid var(--bg2);
+      }
+      @supports not selector(::-webkit-scrollbar) {
+        * {
+          scrollbar-color: #0a86ee var(--bg2);
+          scrollbar-width: thin;
+        }
+      }
+      .w {
+        margin: auto;
+        padding-inline: var(--pad);
+      }
+      header {
+        position: sticky;
+        z-index: 5;
+        background: color-mix(in srgb, var(--bg) 82%, transparent);
+        backdrop-filter: blur(14px);
+        top: 0;
+        background: 0 0;
+        border: 0;
+        backdrop-filter: none;
+        padding: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      header .w,
+      nav {
+        display: flex;
+        gap: 28px;
+      }
+      .brand,
+      .marq div {
+        display: flex;
+        white-space: nowrap;
+      }
+      .brand,
+      header .w {
+        align-items: center;
+      }
+      .brand {
+        gap: 10px;
+        font-size: 20px;
+        margin-right: auto;
+      }
+      nav {
+        gap: 26px;
+        font-size: 15px;
+      }
+      @media (hover: hover) {
+        nav a:hover {
+          color: var(--a1);
+        }
+      }
+      .btn,
+      .ico {
+        border: 1px solid var(--line);
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 16px 26px;
+        border-radius: 99px;
+        font: 500 13px var(--m);
+      }
+      @media (hover: hover) {
+        #contact .way:hover,
+        .btn:hover {
+          border-color: var(--a1);
+        }
+      }
+      .btn.p {
+        background: var(--g);
+        color: #fff;
+      }
+      header .btn {
+        padding: 11px 18px;
+      }
+      .ico {
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+      }
+      #burger {
+        display: none;
+      }
+      .hero,
+      .hero .w {
+        position: relative;
+      }
+      .hero {
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+      }
+      .hero .w {
+        width: 100%;
+        padding-block: 64px;
+      }
+      h2,
+      h3 {
+        line-height: 1;
+      }
+      .grad {
+        background: var(--g);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .tag {
+        font: 13px var(--m);
+        color: var(--muted);
+        margin-bottom: 28px;
+      }
+      .row,
+      footer .w {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      .row {
+        gap: 12px;
+        margin-top: 40px;
+      }
+      .marq {
+        border-block: 1px solid var(--line);
+        background: var(--bg2);
+        overflow: hidden;
+        padding: 20px 0;
+      }
+      .marq div {
+        width: max-content;
+        animation: run 30s linear infinite;
+        font-size: clamp(22px, 3vw, 34px);
+      }
+      .marq span::after {
+        content: "";
+        display: inline-block;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--g);
+        margin: 0 32px;
+        vertical-align: middle;
+      }
+      .head {
+        gap: 32px;
+        padding-block: 88px 48px;
+        align-items: end;
+      }
+      h2 {
+        font-size: clamp(36px, 5vw, 72px);
+      }
+      .cell p,
+      .head p,
+      dialog p,
+      footer .w,
+      nav {
+        color: var(--muted);
+      }
+      .head p {
+        font-size: 18px;
+        max-width: 34em;
+      }
+      .grid,
+      .head,
+      .svc i {
+        display: grid;
+      }
+      .c2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .c3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .cell {
+        padding: clamp(24px, 3vw, 44px);
+        position: relative;
+      }
+      .cell p {
+        max-width: 32em;
+      }
+      .about b {
+        display: block;
+        line-height: 1.1;
+      }
+      .svc {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        min-height: 340px;
+      }
+      .svc i {
+        background: var(--g);
+        place-items: center;
+        color: #fff;
+        border-radius: 50%;
+        width: 64px;
+        height: 64px;
+      }
+      .svc h3 {
+        font-size: clamp(21px, 2.3vw, 36px);
+        margin: 0;
+        min-width: 0;
+      }
+      .price {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        border-top: 1px solid var(--line);
+        padding-top: 20px;
+        font: 13px var(--m);
+      }
+      .price button {
+        font: inherit;
+        color: var(--text);
+        padding: 14px 22px;
+      }
+      .shot,
+      footer {
+        overflow: hidden;
+      }
+      .shot {
+        display: block;
+        width: 100%;
+        padding: 0;
+        cursor: zoom-in;
+      }
+      .rev img,
+      dialog {
+        background: var(--bg2);
+      }
+      .rev img {
+        aspect-ratio: 4/5;
+        object-fit: contain;
+      }
+      @media (hover: hover) {
+        .shot:hover img {
+          transform: scale(1.03);
+        }
+      }
+      .more {
+        padding-top: 40px;
+      }
+      .big,
+      .cta {
+        text-align: center;
+      }
+      .cta {
+        padding-block: 120px;
+      }
+      .cta .row {
+        justify-content: center;
+      }
+      footer {
+        border: 0;
+        border-top: 1px solid var(--line);
+        padding-block: 28px;
+      }
+      footer .w {
+        gap: 16px;
+      }
+      .big {
+        font-size: 13.5vw;
+        white-space: nowrap;
+        line-height: 1;
+        margin-top: 24px;
+      }
+      dialog {
+        margin: auto;
+        border: 1px solid var(--line);
+        border-radius: 28px;
+        color: var(--text);
+        width: min(520px, calc(100% - 32px));
+        max-height: 90svh;
+        padding: clamp(24px, 5vw, 40px);
+        overflow: auto;
+      }
+      dialog::backdrop {
+        background: #02050bcc;
+        backdrop-filter: blur(8px);
+      }
+      dialog[open] {
+        animation: pop 0.25s ease;
+      }
+      .x {
+        position: absolute;
+        right: 16px;
+        top: 16px;
+        background: var(--bg2);
+        font-size: 22px;
+      }
+      dialog h2 {
+        font-size: 36px;
+        margin: 24px 0 12px;
+      }
+      dialog .row {
+        flex-direction: column;
+        margin-top: 28px;
+      }
+      #zoom {
+        width: min(1000px, calc(100% - 32px));
+      }
+      #zoom img {
+        display: block;
+        width: auto;
+        margin: auto;
+        max-width: 94vw;
+        max-height: calc(92svh - 80px);
+        border-radius: 20px;
+      }
+      @media (max-width: 900px) {
+        header .btn,
+        nav {
+          display: none;
+        }
+        #burger {
+          display: grid;
+        }
+        header .w {
+          gap: 10px;
+        }
+        nav.open {
+          display: flex;
+          flex-direction: column;
+          position: absolute;
+          top: 72px;
+          left: 0;
+          right: 0;
+          background: var(--bg);
+          padding: 24px var(--pad);
+          border-bottom: 1px solid var(--line);
+          font-size: 22px;
+        }
+        .head {
+          grid-template-columns: 1fr;
+          gap: 16px;
+          padding-block: 64px 32px;
+        }
+        .c3 {
+          grid-template-columns: 1fr 1fr;
+        }
+        .c3 > :last-child:nth-child(odd) {
+          grid-column: 1/-1;
+        }
+      }
+      @media (max-width: 600px) {
+        .c2,
+        .c3 {
+          grid-template-columns: 1fr;
+        }
+        .hero .row .btn {
+          width: 100%;
+        }
+        .svc {
+          min-height: 0;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          scroll-behavior: auto !important;
+        }
+      }
+      :root {
+        --bg: #0a0a0a;
+        --bg2: #131313;
+        --line: #242424;
+        --text: #f5f2ec;
+        --muted: #8d8d87;
+        --edge: calc(min(100%, 1440px) - 2 * var(--pad));
+        --r: 28px;
+      }
+      [data-theme="light"] {
+        --bg: #f6f9fe;
+        --bg2: #fff;
+        --line: #dbe4f2;
+        --text: #08101f;
+        --muted: #53627d;
+      }
+      body,
+      button {
+        font-family: Inter, Arial, sans-serif;
+      }
+      h1 {
+        font-size: clamp(34px, 4.6vw, 68px);
+        line-height: 1.06;
+        max-width: 15em;
+      }
+      .tag {
+        font:
+          500 14px Inter,
+          sans-serif;
+      }
+      .btn {
+        font:
+          600 15px Inter,
+          sans-serif;
+        text-transform: none;
+        letter-spacing: 0;
+      }
+      .btn.p {
+        background-origin: border-box;
+        background-repeat: no-repeat;
+      }
+      .marq,
+      header .w {
+        width: var(--edge);
+        border: 1px solid var(--line);
+      }
+      header .w {
+        padding-inline: 20px 10px;
+        background: color-mix(in srgb, var(--bg2) 94%, transparent);
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(60% 60%at 80% 40%, #015eea26, transparent 70%);
+      }
+      .marq {
+        margin: auto;
+      }
+      .head {
+        grid-template-columns: 1fr 1fr;
+      }
+      .head p {
+        justify-self: end;
+      }
+      .grid {
+        width: var(--edge);
+        margin: auto;
+      }
+      .cell,
+      .shot {
+        background: var(--bg2);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        transition: border-color 0.3s;
+      }
+      @media (hover: hover) {
+        .cell:hover,
+        .shot:hover {
+          border-color: #0a86ee;
+        }
+      }
+      .shot {
+        isolation: isolate;
+      }
+      .cta {
+        width: var(--edge);
+        padding: 80px 24px;
+        background: radial-gradient(80% 120%at 50% 100%, #015eea30, transparent), var(--bg2);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+      }
+      ::-webkit-scrollbar-track {
+        border-radius: 99px;
+      }
+      @media (max-width: 900px) {
+        .head {
+          grid-template-columns: 1fr;
+        }
+        .head p {
+          justify-self: start;
+        }
+        nav.open {
+          top: 84px;
+          left: var(--pad);
+          right: var(--pad);
+          border: 1px solid var(--line);
+          border-radius: var(--r);
+          padding: 24px;
+          background: var(--bg2);
+        }
+        header .w {
+          height: 64px;
+        }
+      }
+      @media (max-width: 600px) {
+        h1 {
+          font-size: clamp(30px, 9vw, 40px);
+        }
+      }
+      * {
+        font-family: JBM, monospace !important;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .w {
+        max-width: none;
+      }
+      header .w {
+        height: 72px;
+        padding-inline: var(--pad);
+        background: 0 0;
+        border: 0;
+      }
+      .hero {
+        min-height: calc(100svh - 72px);
+      }
+      .marq,
+      header .w {
+        width: 100%;
+        border-radius: 0;
+      }
+      .marq {
+        border-width: 1px 0;
+      }
+      section[id]:not(.hero) {
+        border-top: 1px solid var(--line);
+      }
+      .head {
+        column-gap: 0;
+      }
+      .grid {
+        width: 100%;
+        background: var(--line);
+        border-block: 1px solid var(--line);
+      }
+      .cell,
+      .shot {
+        border: 0;
+        border-radius: 0;
+        background: var(--bg);
+      }
+      .cell {
+        padding-inline: var(--pad);
+      }
+      @media (hover: hover) {
+        .cell:hover {
+          background: var(--bg2);
+        }
+      }
+      .more {
+        padding-block: 40px;
+      }
+      .cta {
+        width: 100%;
+        margin: 0;
+        border-width: 1px 0 0;
+        border-radius: 0;
+      }
+      @media (min-width: 901px) {
+        .head p {
+          justify-self: start;
+          padding-left: var(--pad);
+        }
+      }
+      @media (max-width: 900px) {
+        header .w {
+          height: 72px;
+        }
+        nav.open {
+          top: 72px;
+          left: 0;
+          right: 0;
+          border-width: 0 0 1px;
+          border-radius: 0;
+          padding: 24px var(--pad);
+        }
+      }
+      @media (min-width: 901px) {
+        .hero h1 {
+          max-width: 53vw;
+          font-size: clamp(34px, 4.1vw, 68px);
+        }
+      }
+      @media (max-width: 900px) {
+        .hero .w {
+          padding-bottom: 340px;
+        }
+      }
+      .svc {
+        justify-content: flex-start;
+      }
+      .svc ul {
+        list-style: none;
+        border-top: 1px solid var(--line);
+      }
+      .svc li {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 13px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .svc li b {
+        white-space: nowrap;
+        font-weight: 500;
+        color: var(--a1);
+      }
+      [data-theme="light"] .svc li b {
+        color: var(--a2);
+      }
+      .price {
+        margin-top: auto;
+        border: 0;
+        flex-wrap: wrap;
+        color: var(--muted);
+      }
+      .price span {
+        flex: 1 1 220px;
+      }
+      .rev .cell {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .stars {
+        font-size: 24px;
+        letter-spacing: 4px;
+        align-self: flex-start;
+      }
+      .rev strong {
+        margin-top: auto;
+        font-weight: 500;
+      }
+      .more,
+      .way {
+        display: flex;
+        align-items: center;
+      }
+      .more {
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+        padding: 32px var(--pad);
+      }
+      .way {
+        gap: 18px;
+      }
+      .way i {
+        border-radius: 50%;
+        background: var(--g);
+        display: grid;
+        place-items: center;
+      }
+      .way span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .way b {
+        display: block;
+        font-size: 22px;
+      }
+      .way small {
+        font-size: 14px;
+        color: var(--muted);
+      }
+      .grid .way {
+        padding-block: 48px;
+      }
+      #contact {
+        padding: 0;
+        width: min(440px, calc(100% - 32px));
+        text-align: center;
+      }
+      #contact .top {
+        background: radial-gradient(100% 100%at 50%0, #015eea55, transparent);
+      }
+      #contact h2 {
+        font-size: 30px;
+        margin: 20px 0 8px;
+      }
+      #contact .ways {
+        display: grid;
+        gap: 12px;
+        padding: 0 24px 28px;
+        text-align: left;
+      }
+      #contact .way {
+        padding: 16px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+      }
+      #contact .x,
+      #zoom {
+        background: 0 0;
+      }
+      #zoom {
+        padding: 0;
+        border: 0;
+        width: fit-content;
+        max-width: 94vw;
+        max-height: 96svh;
+        overflow: hidden;
+      }
+      #zoom .bar {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        padding-top: 16px;
+        color: #fff;
+      }
+      #zoom .ico {
+        background: #131313;
+        color: #fff;
+        border-color: #333;
+        font-size: 22px;
+      }
+      #zoom .x {
+        position: static;
+        margin-left: 16px;
+      }
+      .about b,
+      .big,
+      .brand,
+      .brand *,
+      .way b,
+      h1,
+      h2,
+      h3 {
+        font-family: Russo, sans-serif !important;
+        font-weight: 400 !important;
+        letter-spacing: 0;
+      }
+      h1 *,
+      h2 *,
+      h3 * {
+        font-family: inherit !important;
+        font-weight: inherit !important;
+      }
+      @media (hover: hover) {
+        #contact .way:hover,
+        .btn:hover,
+        .shot:hover img {
+          transform: none;
+        }
+      }
+      @media (hover: hover) {
+        .marq:hover div {
+          animation-play-state: paused;
+        }
+      }
+      .mark {
+        background: var(--g);
+        display: grid;
+        place-items: center;
+      }
+      .about b {
+        font-size: clamp(36px, 4.2vw, 64px);
+        white-space: nowrap;
+        margin-bottom: 12px;
+      }
+      .about p {
+        font-size: 16px;
+      }
+      @media (min-width: 901px) {
+        .head p {
+          justify-self: end;
+          text-align: right;
+          padding-left: 0;
+        }
+      }
+      #contact .top {
+        background: var(--g);
+        color: #fff;
+      }
+      #contact .top p,
+      .way i {
+        color: #fff;
+      }
+      #contact .ways {
+        padding-top: 24px;
+      }
+      #contact .x {
+        color: #fff;
+        border-color: #fff6;
+      }
+      #contact .way em {
+        margin-left: auto;
+        flex: none;
+        display: grid;
+        transition: transform 0.25s;
+        color: var(--a1);
+      }
+      @media (hover: hover) {
+        #contact .way:hover em {
+          transform: translateY(-3px) rotate(-45deg);
+        }
+      }
+      html:has(dialog[open]) {
+        overflow: hidden;
+      }
+      #policy .txt,
+      dialog {
+        overscroll-behavior: contain;
+      }
+      #contact {
+        border: 0;
+      }
+      #contact .way {
+        border-width: 2px;
+        transition: border-color 0.25s;
+      }
+      .btn.btn {
+        width: 220px;
+        height: 52px;
+        padding: 0 14px;
+        white-space: nowrap;
+      }
+      .marq,
+      .marq * {
+        font-family: Russo, sans-serif !important;
+      }
+      @media (min-width: 901px) {
+        .head p {
+          justify-self: end;
+          text-align: left;
+          width: min(100%, 30em);
+          padding-left: 0;
+        }
+      }
+      @media (min-width: 901px) and (max-width: 1080px) {
+        header .w,
+        nav {
+          gap: 14px;
+        }
+        nav {
+          font-size: 14px;
+        }
+      }
+      .sh,
+      footer .w {
+        align-items: center;
+      }
+      .sh {
+        display: flex;
+        gap: 16px;
+      }
+      footer .w {
+        justify-content: space-between;
+      }
+      #policy {
+        width: min(620px, calc(100% - 32px));
+        overflow: hidden;
+      }
+      #policy h2 {
+        margin: 0;
+        font-size: clamp(17px, 4.6vw, 24px);
+      }
+      #policy .txt {
+        overflow: auto;
+      }
+      #policy h3 {
+        font-size: 17px;
+        margin: 18px 0 6px;
+      }
+      @media (max-width: 600px) {
+        .btn.btn {
+          width: 100%;
+        }
+      }
+      footer,
+      section[id]:not(.hero) {
+        border-top: 0;
+      }
+      .head,
+      .more {
+        border-bottom: 1px solid var(--line);
+      }
+      .grid {
+        gap: 0;
+        background: 0 0;
+        border: 0;
+      }
+      .grid > .cell,
+      .grid > .shot {
+        border: solid var(--line);
+        border-width: 0 1px 1px 0;
+      }
+      .c2 > :nth-child(2n),
+      .c3 > :nth-child(3n) {
+        border-right-width: 0;
+      }
+      @media (max-width: 900px) {
+        .c3 > :nth-child(3n) {
+          border-right-width: 1px;
+        }
+        .c3 > :last-child:nth-child(odd),
+        .c3 > :nth-child(2n) {
+          border-right-width: 0;
+        }
+      }
+      @media (max-width: 600px) {
+        .grid > .cell,
+        .grid > .shot {
+          border-right-width: 0;
+        }
+      }
+      .svc li b,
+      [data-theme="light"] .svc li b {
+        background: var(--g);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      .ico {
+        padding: 0;
+      }
+      #contact .btn svg,
+      .ico svg {
+        width: 20px;
+        height: 20px;
+        display: block;
+      }
+      .ico span {
+        display: grid;
+      }
+      .ico [hidden] {
+        display: none;
+      }
+      @media (hover: hover) {
+        #zoom .ico:hover,
+        .ico:hover {
+          background: var(--g);
+          border-color: transparent;
+          color: #fff;
+        }
+        .x:hover svg {
+          transform: rotate(90deg);
+        }
+      }
+      #contact .btn em,
+      .x svg {
+        transition: transform 0.25s;
+      }
+      #contact .btn.btn {
+        width: 100%;
+        padding: 0 22px;
+      }
+      #contact .btn em {
+        margin-left: auto;
+        display: grid;
+      }
+      @media (hover: hover) {
+        #contact .btn:hover em {
+          transform: none rotate(-45deg);
+        }
+      }
+      #contact .ways p,
+      .link,
+      .mail {
+        color: var(--muted);
+      }
+      .mail {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      @media (hover: hover) {
+        .mail .ico:hover {
+          color: #fff;
+        }
+      }
+      .link {
+        padding: 8px 0;
+      }
+      @media (hover: hover) {
+        .link:hover {
+          color: var(--a1);
+          text-decoration: underline;
+          text-underline-offset: 4px;
+        }
+      }
+      #zoom .ico,
+      .btn,
+      .ico {
+        transition:
+          border-color 0.2s,
+          background-color 0.2s,
+          color 0.2s;
+      }
+      @media (hover: hover) {
+        #zoom .ico:hover,
+        .btn:not(.p):hover,
+        .ico:hover {
+          background: var(--g) border-box;
+          border-color: transparent;
+          color: #fff;
+        }
+        .btn.p:hover {
+          background: linear-gradient(180deg, #0aa9dd, #014ec4) border-box;
+        }
+      }
+      .mark,
+      .svc i,
+      .way i {
+        background-origin: border-box;
+      }
+      @media (hover: hover) {
+        #contact .x:hover,
+        #policy .x:hover {
+          background: #fff;
+          color: #015eea;
+          border-color: #fff;
+        }
+      }
+      #contact .btn.btn {
+        justify-content: center;
+      }
+      .mail {
+        margin-top: 4px;
+        justify-content: space-between;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        padding: 5px 6px 5px 22px;
+      }
+      .mail .ico {
+        border: 0;
+        background: 0 0;
+        color: var(--muted);
+      }
+      @media (hover: hover) {
+        .mail .ico:hover {
+          border: 0;
+          background: 0 0;
+          color: var(--a1);
+        }
+      }
+      #zoom {
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      #zoom .ico:focus {
+        outline: 0;
+      }
+      #zoom video {
+        display: block;
+        margin: auto;
+        width: min(94vw, calc(92svh - 80px));
+        aspect-ratio: 1;
+        border-radius: 20px;
+        background: #000;
+      }
+      #zoom [hidden] {
+        display: none;
+      }
+      #policy {
+        padding: 0;
+        border: 0;
+      }
+      #policy .top {
+        background: var(--g);
+        color: #fff;
+      }
+      #policy .x {
+        color: #fff;
+        border-color: #fff6;
+        background: 0 0;
+      }
+      #policy .txt {
+        padding: 6px 28px 28px;
+        max-height: 45svh;
+      }
+      .tabs {
+        display: flex;
+        gap: 12px;
+        overflow-x: auto;
+        padding-block: 20px;
+      }
+      .tabs .btn.btn {
+        flex: none;
+      }
+      section .tabs + .grid {
+        border-top: 1px solid var(--line);
+      }
+      .c4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .c4 > :nth-child(4n) {
+        border-right-width: 0 !important;
+      }
+      .shot img,
+      .shot video {
+        display: block;
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+        transition: filter 0.25s;
+      }
+      .shot.vid {
+        position: relative;
+      }
+      .shot.vid::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        margin: auto;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #000a linear-gradient(#fff, #fff) 55% 50%/18px 20px no-repeat;
+        clip-path: none;
+      }
+      .shot.vid::before {
+        content: "";
+        position: absolute;
+        z-index: 1;
+        left: calc(50% - 6px);
+        top: calc(50% - 10px);
+        border-left: 17px solid #fff;
+        border-block: 10px solid transparent;
+      }
+      .shot.vid::after {
+        background: #000a;
+      }
+      #load {
+        justify-content: center;
+      }
+      #load[hidden] {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        .c4 {
+          grid-template-columns: 1fr 1fr;
+        }
+        .c4 > :nth-child(2n) {
+          border-right-width: 0 !important;
+        }
+      }
+      @media (max-width: 600px) {
+        .tabs .btn.btn {
+          width: auto;
+          padding: 0 20px;
+        }
+      }
+      #policy .x {
+        top: 50%;
+        margin-top: 0;
+        transform: translateY(-50%);
+      }
+      .tabs {
+        flex-wrap: wrap;
+        overflow: visible;
+      }
+      @media (max-width: 600px) {
+        .tabs {
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          scrollbar-width: none;
+          -webkit-overflow-scrolling: touch;
+        }
+        .tabs::-webkit-scrollbar {
+          display: none;
+        }
+      }
+      @media (hover: hover) {
+        .grid > .cell:hover,
+        .grid > .shot:hover {
+          border-color: var(--line);
+        }
+      }
+      #works {
+        width: calc(100% + 1px);
+      }
+      #works > .shot {
+        border-width: 0 1px 1px 0 !important;
+      }
+      @media (hover: hover) {
+        .shot:hover img,
+        .shot:hover video {
+          filter: brightness(1.12);
+        }
+      }
+      .svc .sh i svg,
+      .way i svg {
+        width: 22px;
+        height: 22px;
+      }
+      #zoom .ico,
+      .ico,
+      .mark,
+      .svc .sh i,
+      .way i {
+        flex: none;
+        width: 44px;
+        height: 44px;
+      }
+      nav .btn {
+        display: none;
+      }
+      @media (max-width: 900px) {
+        nav.open .btn {
+          display: inline-flex;
+          margin-top: 8px;
+        }
+        nav.open .btn.btn {
+          width: 100%;
+        }
+      }
+      .mark {
+        border-radius: 50%;
+        display: block;
+      }
+      .ico.x:focus {
+        outline: 0;
+      }
+      .price .btn.p {
+        color: #fff;
+      }
+      .btn.p,
+      .tabs {
+        position: relative;
+      }
+      #theme::before,
+      .btn.p::before,
+      .hero canvas {
+        position: absolute;
+        height: 100%;
+        pointer-events: none;
+      }
+      .hero canvas {
+        inset: 0;
+        width: 100%;
+      }
+      #contact .top,
+      #policy .top {
+        text-align: left;
+      }
+      #contact .top h2,
+      #policy .top h2 {
+        margin: 0;
+        line-height: 1.15;
+        font-size: 30px;
+      }
+      #contact .top .x,
+      #policy .top .x {
+        margin: 0;
+      }
+      @media (max-width: 360px) {
+        #contact .top,
+        #policy .top {
+          padding: 24px 62px 24px 14px;
+        }
+        #contact .top .x,
+        #policy .top .x {
+          right: 10px;
+        }
+      }
+      @media (max-width: 360px) {
+        #contact .top h2,
+        #policy .top h2 {
+          font-size: 26px;
+        }
+      }
+      #contact .ways {
+        padding-inline: 28px;
+      }
+      #policy .txt {
+        padding-left: 28px;
+      }
+      #contact .ways p,
+      .mail > span {
+        text-align: center;
+      }
+      @media (max-width: 360px) {
+        #contact .top h2,
+        #policy .top h2 {
+          font-size: 24px;
+        }
+      }
+      .btn.p {
+        overflow: hidden;
+        border: 0;
+        box-shadow: none;
+        transition: transform 0.3s ease-in-out;
+      }
+      #theme::before,
+      .btn.p::before {
+        content: "";
+        top: 0;
+        left: -100px;
+        width: 100px;
+        background: linear-gradient(120deg, #fff0 30%, #fffc, #fff0 70%);
+        opacity: 0.6;
+      }
+      @media (hover: hover) {
+        .btn.p:hover {
+          background: var(--g) border-box;
+          transform: scale(1.05);
+        }
+        .btn.p:hover::before {
+          animation: shine 1.5s ease-out infinite;
+        }
+      }
+      #theme .moon,
+      [data-theme="light"] #theme .sun {
+        display: none;
+      }
+      [data-theme="light"] #theme .moon {
+        display: block;
+      }
+      #contact .top,
+      #policy .top {
+        position: relative;
+        justify-content: center;
+        padding: 26px 64px;
+      }
+      #contact .top h2,
+      #policy .top h2 {
+        flex: 1;
+        text-align: center;
+        font-size: clamp(19px, 6.6vw, 30px);
+      }
+      #contact .top .x,
+      #policy .top .x {
+        position: absolute;
+        top: 50%;
+        right: 14px;
+        transform: translateY(-50%);
+      }
+      #contact .mail {
+        display: grid;
+        grid-template-columns: 46px 1fr 46px;
+        align-items: center;
+        gap: 0;
+        padding: 5px 6px;
+      }
+      .mail small {
+        color: var(--muted);
+        font-size: 11px;
+        padding-left: 8px;
+      }
+      .mail > span {
+        color: var(--text);
+        font-size: clamp(13px, 3.8vw, 15px);
+        white-space: nowrap;
+      }
+      .mail .ico {
+        justify-self: end;
+      }
+      .btn:not(.p) {
+        position: relative;
+        overflow: hidden;
+      }
+      .btn:not(.p)::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100px;
+        width: 100px;
+        height: 100%;
+        background: linear-gradient(120deg, #fff0 30%, #fffc, #fff0 70%);
+        opacity: 0.6;
+        pointer-events: none;
+      }
+      @media (hover: hover) {
+        .btn:not(.p):hover {
+          transform: scale(1.05);
+        }
+        .btn:not(.p):hover::before {
+          animation: shine 1.5s ease-out infinite;
+        }
+      }
+      #theme {
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform 0.3s ease-in-out,
+          border-color 0.2s,
+          color 0.2s;
+      }
+      @media (hover: hover) {
+        #theme:hover {
+          transform: scale(1.05);
+        }
+        #theme:hover::before {
+          animation: shine 1.5s ease-out infinite;
+        }
+      }
+      #contact .top .x,
+      #policy .top .x,
+      #theme,
+      #zoom .ico,
+      .btn:not(.p),
+      .ico {
+        transition: transform 0.3s ease-in-out;
+      }
+      .way i { position: relative; overflow: hidden; transition: transform .3s ease-in-out; }
+      .way i::before { content: ""; position: absolute; top: 0; left: -100px; width: 100px; height: 100%; background: linear-gradient(120deg, #fff0 30%, #fffc, #fff0 70%); opacity: .6; pointer-events: none; }
+      @media (hover: hover) {
+        .way:hover i { transform: scale(1.12); }
+        .way:hover i::before { animation: shine 1.5s ease-out infinite; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="w">
+        <a class="brand" href=""><img class="mark" src="img/logo.svg" alt="" />Art Promo</a>
+        <nav>
+          <a href="#about">О студии</a><a href="#services">Услуги</a><a href="#portfolio">Портфолио</a
+          ><a href="#reviews">Отзывы</a><button class="btn p" data-open>Связаться</button>
+        </nav>
+        <button class="ico" id="theme" aria-label="Сменить тему">
+          <svg
+            class="sun"
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2" />
+            <path d="M12 20v2" />
+            <path d="m4.93 4.93 1.41 1.41" />
+            <path d="m17.66 17.66 1.41 1.41" />
+            <path d="M2 12h2" />
+            <path d="M20 12h2" />
+            <path d="m6.34 17.66-1.41 1.41" />
+            <path d="m19.07 4.93-1.41 1.41" /></svg
+          ><svg
+            class="moon"
+            xmlns="http://www.w3.org/2000/svg"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+            />
+          </svg>
+        </button>
+        <button class="ico" id="burger" aria-label="Меню">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 5h16" />
+            <path d="M4 12h16" />
+            <path d="M4 19h16" />
+          </svg>
+        </button>
+        <button class="btn p" data-open>Связаться</button>
+      </div>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <canvas id="cv"></canvas>
+        <div class="w">
+          <p class="tag">Art Promo | Design studio</p>
+          <h1>Качественный дизайн и <span class="grad">рекламные креативы</span> для вашего бизнеса!</h1>
+          <div class="row">
+            <button class="btn p" data-open>Связаться</button
+            ><a class="btn" href="#services">Смотреть услуги</a>
+          </div>
+        </div>
+      </section>
+      <div class="marq" aria-hidden="true">
+        <div>
+          <span>Разработка сайтов</span><span>Дизайн соцсетей</span><span>Рекламные креативы</span
+          ><span>Графический дизайн</span><span>Разработка сайтов</span><span>Дизайн соцсетей</span
+          ><span>Рекламные креативы</span><span>Графический дизайн</span><span>Разработка сайтов</span
+          ><span>Дизайн соцсетей</span><span>Рекламные креативы</span><span>Графический дизайн</span
+          ><span>Разработка сайтов</span><span>Дизайн соцсетей</span><span>Рекламные креативы</span
+          ><span>Графический дизайн</span>
+        </div>
+      </div>
+      <section id="about">
+        <div class="w head">
+          <h2>О студии</h2>
+          <p>Мы дизайн-студия Art Promo: помогаем бизнесу обрести свой уникальный и запоминающийся стиль</p>
+        </div>
+        <div class="grid c3 about">
+          <div class="cell">
+            <b class="grad" id="exp">9+ лет</b>
+            <p>Опыта в дизайне и рекламе</p>
+          </div>
+          <div class="cell">
+            <b class="grad">100%</b>
+            <p>Довольных клиентов</p>
+          </div>
+          <div class="cell">
+            <b class="grad">24/7</b>
+            <p>Поддержка и связь с дизайнером</p>
+          </div>
+        </div>
+      </section>
+      <section id="services">
+        <div class="w head">
+          <h2>Услуги</h2>
+          <p>Что мы делаем и сколько это стоит: выберите направление под свою задачу</p>
+        </div>
+        <div class="grid c2">
+          <article class="cell svc">
+            <div class="sh">
+              <i
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M18 5a2 2 0 0 1 2 2v8.526a2 2 0 0 0 .212.897l1.068 2.127a1 1 0 0 1-.9 1.45H3.62a1 1 0 0 1-.9-1.45l1.068-2.127A2 2 0 0 0 4 15.526V7a2 2 0 0 1 2-2z"
+                  />
+                  <path d="M20.054 15.987H3.946" /></svg
+              ></i>
+              <h3>Разработка сайтов</h3>
+            </div>
+            <p>Разработаем профессиональный и продающий сайт для вашего бизнеса на платформе Тильда.</p>
+            <ul>
+              <li><span>Лендинг</span><b>от 500 USDT</b></li>
+              <li><span>Многостраничный сайт</span><b>от 750 USDT</b></li>
+              <li><span>Интернет-магазин</span><b>от 1000 USDT</b></li>
+              <li><span>Доп. функционал</span><b>договорная</b></li>
+            </ul>
+            <div class="price">
+              <span>Оплата USDT по факту выполненной работы или по предоплате.</span
+              ><button class="btn p" data-open>Обсудить</button>
+            </div>
+          </article>
+          <article class="cell svc">
+            <div class="sh">
+              <i
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="18" height="18" x="3" y="3" rx="2" />
+                  <path d="M3 9h18" />
+                  <path d="M9 21V9" /></svg
+              ></i>
+              <h3>Дизайн соцсетей</h3>
+            </div>
+            <p>Повысим эффективность вашей страницы в соцсетях за счет профессионального оформления.</p>
+            <ul>
+              <li><span>Аватар + обложка</span><b>30 USDT</b></li>
+              <li><span>Шаблон поста / Stories</span><b>15 USDT</b></li>
+              <li><span>Иконки (мин. 4 шт.)</span><b>от 10 USDT</b></li>
+              <li><span>Доп. элементы</span><b>договорная</b></li>
+            </ul>
+            <div class="price">
+              <span>Оплата USDT по факту выполненной работы или по предоплате.</span
+              ><button class="btn p" data-open>Обсудить</button>
+            </div>
+          </article>
+          <article class="cell svc">
+            <div class="sh">
+              <i
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="m12.296 3.464 3.02 3.956" />
+                  <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z" />
+                  <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                  <path d="m6.18 5.276 3.1 3.899" /></svg
+              ></i>
+              <h3>Рекламные креативы</h3>
+            </div>
+            <p>Сделаем качественный креатив для привлечения потенциальных клиентов и подписчиков.</p>
+            <ul>
+              <li><span>Видео (до 60 секунд)</span><b>30 USDT</b></li>
+              <li><span>Озвучка (голосом ИИ)</span><b>10 USDT</b></li>
+              <li><span>Рекламный текст</span><b>10 USDT</b></li>
+              <li><span>Баннер (дизайн с нуля)</span><b>15 USDT</b></li>
+              <li><span>Подбор изображения</span><b>5 USDT</b></li>
+            </ul>
+            <div class="price">
+              <span>Оплата USDT по факту выполненной работы или по предоплате.</span
+              ><button class="btn p" data-open>Обсудить</button>
+            </div>
+          </article>
+          <article class="cell svc">
+            <div class="sh">
+              <i
+                ><svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"
+                  />
+                  <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                  <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                  <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                  <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></svg
+              ></i>
+              <h3>Графический дизайн</h3>
+            </div>
+            <p>Придумаем и сделаем дизайн, который будет выделять вас на фоне конкурентов.</p>
+            <ul>
+              <li><span>Веб-графика (баннер, карточка, превью)</span><b>15 USDT</b></li>
+              <li><span>Полиграфия (баннер, визитка, флаер)</span><b>30 USDT</b></li>
+              <li><span>Презентация / КП (от 5 слайдов)</span><b>от 50 USDT</b></li>
+              <li><span>Логотип (вектор)</span><b>от 50 USDT</b></li>
+              <li><span>Доп. элементы</span><b>договорная</b></li>
+            </ul>
+            <div class="price">
+              <span>Оплата USDT по факту выполненной работы или по предоплате.</span
+              ><button class="btn p" data-open>Обсудить</button>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="portfolio">
+        <div class="w head">
+          <h2>Портфолио</h2>
+          <p>Примеры выполненных нами работ, которые помогут вам оценить наш стиль и уровень</p>
+        </div>
+        <div class="w tabs" role="group" aria-label="Категории работ"></div>
+        <div class="grid c4" id="works"></div>
+        <div class="more" id="load"><button class="btn">Загрузить ещё</button></div>
+      </section>
+      <section id="reviews">
+        <div class="w head">
+          <h2>Отзывы</h2>
+          <p>Что клиенты говорят о результате, сроках работы и общении с нашей студией</p>
+        </div>
+        <div class="grid c3 rev">
+          <article class="cell">
+            <div class="stars grad" aria-label="Оценка 5 из 5">★★★★★</div>
+            <p>
+              Быстро, профессионально и качественно! Ребята предлагают различные форматы креативов.
+              Корректировок не требует) Спасибо, будем заказывать еще👍🏻
+            </p>
+            <strong>Кирилл Тихановский</strong>
+          </article>
+          <article class="cell">
+            <div class="stars grad" aria-label="Оценка 5 из 5">★★★★★</div>
+            <p>
+              Сделали сайт и пару банеров рекламных! Ребята четко выполняют работу и слышат пожелания клиента,
+              что очень ценно. Большое спасибо за оперативность и ваш труд! Будем еще не раз обращаться)
+            </p>
+            <strong>Яна Русакова</strong>
+          </article>
+          <article class="cell">
+            <div class="stars grad" aria-label="Оценка 5 из 5">★★★★★</div>
+            <p>Работаем недавно, все быстро, четко и качественно, рекомендую!</p>
+            <strong>Кирилл Стволов</strong>
+          </article>
+        </div>
+        <div class="more">
+          <p>Больше отзывов — у нас во ВКонтакте.</p>
+          <a class="btn" href="https://vk.ru/topic-110771682_35962033" target="_blank" rel="noopener"
+            >Все отзывы VK</a
+          >
+        </div>
+      </section>
+      <section id="talk">
+        <div class="w head">
+          <h2>Обсудим <span class="grad">ваш проект?</span></h2>
+          <p>Поделитесь деталями проекта в Telegram или по почте, подберем оптимальный формат работы</p>
+        </div>
+        <div class="grid c2">
+          <a class="cell way" href="https://t.me/artpromods?direct" target="_blank" rel="noopener"
+            ><i
+              ><svg
+                class=""
+                xmlns="http://www.w3.org/2000/svg"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M10.03 15.76a3 3 0 0 0-1.8-1.8l-5.71-2.08a1 1 0 0 1 .1-1.8l17-7a1 1 0 0 1 1.3 1.3l-7 17a1 1 0 0 1-1.86-.04z"
+                />
+                <path d="M20.7 3.3 9.34 14.66" /></svg></i
+            ><span><b>Telegram</b><small>Написать в TG</small></span></a
+          ><a class="cell way" href="mailto:apdsai@proton.me"
+            ><i
+              ><svg
+                class=""
+                xmlns="http://www.w3.org/2000/svg"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+                <rect x="2" y="4" width="20" height="16" rx="2" /></svg></i
+            ><span><b>Почта</b><small>Написать на почту</small></span></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="w">
+        <span>Art Promo © 2017–<span id="year">2026</span></span
+        ><button class="link" data-policy>Privacy</button>
+      </div>
+    </footer>
+    <dialog id="contact" aria-label="Связаться">
+      <div class="top">
+        <h2>Напишите нам</h2>
+        <button class="ico x" aria-label="Закрыть">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="ways">
+        <p>Обсудим задачу, сроки и стоимость</p>
+        <a class="btn p" href="https://t.me/artpromods?direct" target="_blank" rel="noopener">Написать в TG</a
+        ><a class="btn p" href="mailto:apdsai@proton.me">Написать на почту</a>
+        <div class="mail">
+          <small>Email</small> <span>apdsai@proton.me</span
+          ><button class="ico" id="copy" aria-label="Скопировать адрес">
+            <span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+              </svg> </span
+            ><span hidden>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="26"
+                height="26"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M20 6 9 17l-5-5" />
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </dialog>
+    <dialog id="policy" aria-label="Privacy">
+      <div class="top">
+        <h2>Privacy</h2>
+        <button class="ico x" aria-label="Закрыть">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+      <div class="txt">
+        <h3>Что мы собираем</h3>
+        <p>Ничего. На сайте нет форм, регистрации, счётчиков аналитики, рекламных трекеров и cookie.</p>
+        <h3>Что хранится в браузере</h3>
+        <p>
+          Только выбранная тема (светлая или тёмная). Она остаётся на вашем устройстве и нам не передаётся.
+        </p>
+        <h3>Хостинг</h3>
+        <p>
+          Сайт размещён на GitHub Pages. GitHub может записывать технические данные посещения, например
+          IP-адрес, по своим правилам.
+        </p>
+        <h3>Когда вы пишете нам</h3>
+        <p>
+          Мы получаем то, что вы сами отправили в Telegram или на почту, и используем это для ответа и работы
+          над заказом. Мы не продаём эти данные и не передаём их для рекламы.
+        </p>
+        <h3>Сторонние сервисы</h3>
+        <p>Telegram, ВКонтакте и почтовые сервисы работают по собственным политикам конфиденциальности.</p>
+        <h3>Удаление данных</h3>
+        <p>Чтобы мы удалили переписку и присланные материалы, напишите на apdsai@proton.me.</p>
+      </div>
+    </dialog>
+    <dialog id="zoom" aria-label="Просмотр работы">
+      <img alt="" /><video controls playsinline hidden></video>
+      <div class="bar">
+        <button class="ico" data-step="-1" aria-label="Назад">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m15 18-6-6 6-6" />
+          </svg></button
+        ><span></span
+        ><button class="ico" data-step="1" aria-label="Вперёд">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m9 18 6-6-6-6" />
+          </svg></button
+        ><button class="ico x" aria-label="Закрыть">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="26"
+            height="26"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+      </div>
+    </dialog>
+    <script>
+      const $ = (s) => document.querySelector(s),
+        all = (s) => document.querySelectorAll(s),
+        root = document.documentElement,
+        nav = $("nav");
+      $("#theme").onclick = () => {
+        const t = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = t;
+        try {
+          localStorage.theme = t;
+        } catch (e) {}
+      };
+      $("#burger").onclick = () => nav.classList.toggle("open");
+      nav.onclick = () => nav.classList.remove("open");
+      all("[data-open]").forEach((b) => (b.onclick = () => $("#contact").showModal()));
+
+      const seen = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (!e.isIntersecting) return;
+            seen.unobserve(e.target);
+            e.target.style.opacity = "";
+            e.target.animate(
+              [
+                { opacity: 0, transform: "translateY(24px)" },
+                { opacity: 1, transform: "none" },
+              ],
+              { duration: 450, easing: "ease-out" },
+            );
+          }),
+        { threshold: 0.08 },
+      );
+      function reveal(el) {
+        if (matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+        el.style.opacity = 0;
+        seen.observe(el);
+      }
+
+      const CATS = [
+        ["sites", "Разработка сайтов"],
+        ["social", "Дизайн соцсетей"],
+        ["creative", "Рекламные креативы"],
+        ["graphic", "Графический дизайн"],
+      ];
+      const WORKS = [];
+      for (let i = 1; i <= 4; i++)
+        CATS.forEach(([c, t]) => {
+          const v = c === "creative";
+          WORKS.push({ c, v, src: `portfolio/${c}/${i}.${v ? "mp4" : "jpg"}`, alt: `${t}, работа ${i}` });
+        });
+      let cat = "all",
+        limit = 8,
+        list = WORKS,
+        n = 0;
+      const grid = $("#works"),
+        tabs = $(".tabs"),
+        zi = $("#zoom img"),
+        zv = $("#zoom video");
+      function render(from = 0) {
+        list = WORKS.filter((w) => cat === "all" || w.c === cat);
+        if (!from) grid.innerHTML = "";
+        list.slice(from, limit).forEach((w, k) => {
+          const b = document.createElement("button");
+          b.className = "shot" + (w.v ? " vid" : "");
+          b.dataset.i = from + k;
+          b.innerHTML = w.v
+            ? `<video src="${w.src}#t=0.1" muted playsinline preload="metadata" aria-label="${w.alt}"></video>`
+            : `<img src="${w.src}" alt="${w.alt}" loading="lazy">`;
+          grid.append(b);
+          reveal(b);
+        });
+        $("#load").hidden = limit >= list.length;
+      }
+      [["all", "Все категории"], ...CATS].forEach(([c, t]) => {
+        const b = document.createElement("button");
+        b.className = "btn" + (c === "all" ? " p" : "");
+        b.textContent = t;
+        b.onclick = () => {
+          cat = c;
+          limit = 8;
+          [...tabs.children].forEach((x) => x.classList.toggle("p", x === b));
+          render();
+        };
+        tabs.append(b);
+      });
+      const vk = document.createElement("a");
+      vk.className = "btn";
+      vk.href = "https://vk.ru/albums-110771682";
+      vk.target = "_blank";
+      vk.rel = "noopener";
+      vk.textContent = "Больше работ в VK";
+      tabs.append(vk);
+      tabs.onclick = (e) => {
+        const t = e.target.closest(".btn");
+        if (t)
+          tabs.scrollTo({ left: t.offsetLeft - (tabs.clientWidth - t.offsetWidth) / 2, behavior: "smooth" });
+      };
+      $(".brand").onclick = (e) => {
+        e.preventDefault();
+        history.scrollRestoration = "manual";
+        history.replaceState(null, "", location.pathname + location.search);
+        location.reload();
+      };
+      $("#load button").onclick = () => {
+        const from = limit;
+        limit += 8;
+        render(from);
+      };
+      const show = (i) => {
+        n = (i + list.length) % list.length;
+        const w = list[n];
+        zv.pause();
+        zi.hidden = w.v;
+        zv.hidden = !w.v;
+        (w.v ? zv : zi).src = w.src;
+        $("#zoom .bar span").textContent = n + 1 + " / " + list.length;
+      };
+      grid.onclick = (e) => {
+        const b = e.target.closest(".shot");
+        if (b) {
+          show(+b.dataset.i);
+          $("#zoom").showModal();
+        }
+      };
+      $("#zoom").onclose = () => zv.pause();
+      all("[data-step]").forEach((b) => (b.onclick = () => show(n + +b.dataset.step)));
+      $("#zoom").onkeydown = (e) => {
+        if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+          e.preventDefault();
+          show(n + (e.key === "ArrowLeft" ? -1 : 1));
+        }
+      };
+      render();
+      all(".hero .w,.marq,.head,.tabs,.grid:not(#works)>*,.more,footer").forEach(reveal);
+      $("[data-policy]").onclick = () => $("#policy").showModal();
+      all("dialog").forEach(
+        (d) =>
+          (d.onclick = (e) => {
+            if (e.target === d || e.target.closest(".x")) d.close();
+          }),
+      );
+
+      const cv = $("#cv"),
+        c = cv.getContext("2d"),
+        f = 1.618,
+        V = [];
+      for (const a of [-1, 1]) for (const b of [-f, f]) V.push([0, a, b], [a, b, 0], [b, 0, a]);
+      const E = [];
+      V.forEach((p, i) =>
+        V.forEach((q, j) => {
+          if (j > i && Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 2.1) E.push([i, j]);
+        }),
+      );
+      let t = 0;
+      const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+      (function draw() {
+        const d = Math.min(devicePixelRatio, 2),
+          W = cv.clientWidth,
+          H = cv.clientHeight;
+        if (cv.width !== W * d || cv.height !== H * d) {
+          cv.width = W * d;
+          cv.height = H * d;
+        }
+        c.setTransform(d, 0, 0, d, 0, 0);
+        c.clearRect(0, 0, W, H);
+        const wide = W > 900,
+          cx = W * (wide ? 0.8 : 0.5),
+          cy = wide ? H * 0.5 : H - 170,
+          s = wide ? Math.min(W * 0.085, H * 0.21) : Math.min(W * 0.16, 62),
+          g = c.createLinearGradient(0, cy - s * 2, 0, cy + s * 2);
+        g.addColorStop(0, "#00c0fa");
+        g.addColorStop(1, "#015eea");
+        c.strokeStyle = c.fillStyle = g;
+        c.globalAlpha = 0.8;
+        for (const k of [1, 0.5]) {
+          const a = t * (k < 1 ? -2 : 1),
+            b = t * 0.6;
+          const P = V.map(([x, y, z]) => {
+            const X = x * Math.cos(a) + z * Math.sin(a),
+              Z = z * Math.cos(a) - x * Math.sin(a),
+              Y = y * Math.cos(b) - Z * Math.sin(b),
+              D = y * Math.sin(b) + Z * Math.cos(b),
+              p = (s * k * 6) / (6 - D);
+            return [cx + X * p, cy + Y * p];
+          });
+          c.beginPath();
+          E.forEach(([i, j]) => {
+            c.moveTo(...P[i]);
+            c.lineTo(...P[j]);
+          });
+          c.stroke();
+          P.forEach((p) => {
+            c.beginPath();
+            c.arc(...p, 3, 0, 7);
+            c.fill();
+          });
+        }
+        if (!still) t += 0.003;
+        requestAnimationFrame(draw);
+      })();
+
+      const now = new Date(),
+        yrs = now.getFullYear() - 2017 - (now < new Date(now.getFullYear(), 3, 14) ? 1 : 0),
+        m = yrs % 10,
+        h2n = yrs % 100;
+      $("#exp").textContent =
+        yrs +
+        "+ " +
+        (m === 1 && h2n !== 11 ? "год" : m > 1 && m < 5 && (h2n < 12 || h2n > 14) ? "года" : "лет");
+      $("#year").textContent = now.getFullYear();
+      $("#copy").onclick = async () => {
+        const s = $("#copy").children,
+          m = $(".mail>span");
+        try {
+          await navigator.clipboard.writeText("apdsai@proton.me");
+        } catch (e) {
+          getSelection().selectAllChildren(m);
+          return;
+        }
+        s[0].hidden = true;
+        s[1].hidden = false;
+        setTimeout(() => {
+          s[0].hidden = false;
+          s[1].hidden = true;
+        }, 1600);
+      };
+    </script>
+  </body>
+</html>
